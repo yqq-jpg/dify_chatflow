@@ -1,0 +1,1977 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: Dify论文智能审核工作流
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:0.0.7@8fc496b3892344da47db6125c76fc0dbfd8020753f198032751d83f561d9443e
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.0.38@ca9061ef57de857275f81bedffb4092a09d26749d8205754a4cd4e0e4943181f
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: stvlynn/doc:0.0.1@900d82963e63c505136dfc77f3e06329326e714ca66bed668224e811f73efc7b
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - document
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: 欢迎使用论文智能审核系统！请上传您的论文文档（支持PDF、DOCX、DOC、TXT格式），系统将自动进行格式检查、内容分析并生成详细的审核报告。
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1756473519387-source-1756473541767-target
+      selected: false
+      source: '1756473519387'
+      sourceHandle: source
+      target: '1756473541767'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1756473541767-source-1756473549283-target
+      selected: false
+      source: '1756473541767'
+      sourceHandle: source
+      target: '1756473549283'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1756473549283-source-1756473575554-target
+      selected: false
+      source: '1756473549283'
+      sourceHandle: source
+      target: '1756473575554'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: iteration
+      id: 1756473575554-source-1756473679044-target
+      selected: false
+      source: '1756473575554'
+      sourceHandle: source
+      target: '1756473679044'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        sourceType: iteration-start
+        targetType: code
+      id: 1756473679044start-source-1756473695037-target
+      selected: false
+      source: 1756473679044start
+      sourceHandle: source
+      target: '1756473695037'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        sourceType: code
+        targetType: llm
+      id: 1756473695037-source-1756473703823-target
+      selected: false
+      source: '1756473695037'
+      sourceHandle: source
+      target: '1756473703823'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        sourceType: llm
+        targetType: if-else
+      id: 1756473703823-source-1756473799247-target
+      selected: false
+      source: '1756473703823'
+      sourceHandle: source
+      target: '1756473799247'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        sourceType: if-else
+        targetType: answer
+      id: 1756473799247-false-1756473874462-target
+      selected: false
+      source: '1756473799247'
+      sourceHandle: 'false'
+      target: '1756473874462'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1756474263568-source-1756474575734-target
+      selected: false
+      source: '1756474263568'
+      sourceHandle: source
+      target: '1756474575734'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1756474575734-source-1756474578316-target
+      selected: false
+      source: '1756474575734'
+      sourceHandle: source
+      target: '1756474578316'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473575554'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1756473575554start-source-1756473623300-target
+      selected: false
+      source: 1756473575554start
+      sourceHandle: source
+      target: '1756473623300'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473575554'
+        sourceType: llm
+        targetType: if-else
+      id: 1756473623300-source-1756482119934-target
+      selected: false
+      source: '1756473623300'
+      sourceHandle: source
+      target: '1756482119934'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473575554'
+        sourceType: if-else
+        targetType: answer
+      id: 1756482119934-false-1756482150965-target
+      selected: false
+      source: '1756482119934'
+      sourceHandle: 'false'
+      target: '1756482150965'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        sourceType: if-else
+        targetType: code
+      id: 1756473799247-true-1756522985821-target
+      selected: false
+      source: '1756473799247'
+      sourceHandle: 'true'
+      target: '1756522985821'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473575554'
+        sourceType: if-else
+        targetType: code
+      id: 1756482119934-true-1756523082251-target
+      selected: false
+      source: '1756482119934'
+      sourceHandle: 'true'
+      target: '1756523082251'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: iteration
+      id: 1756473679044-source-1756536661259-target
+      selected: false
+      source: '1756473679044'
+      sourceHandle: source
+      target: '1756536661259'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756536661259'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1756536661259start-source-1756536662965-target
+      selected: false
+      source: 1756536661259start
+      sourceHandle: source
+      target: '1756536662965'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756536661259'
+        sourceType: llm
+        targetType: code
+      id: 1756536662965-source-1756540472585-target
+      selected: false
+      source: '1756536662965'
+      sourceHandle: source
+      target: '1756540472585'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: variable-aggregator
+      id: 1756536661259-source-1756540684369-target
+      selected: false
+      source: '1756536661259'
+      sourceHandle: source
+      target: '1756540684369'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1756540684369-source-1756548185589-target
+      selected: false
+      source: '1756540684369'
+      sourceHandle: source
+      target: '1756548185589'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1756548185589-source-1756537133427-target
+      selected: false
+      source: '1756548185589'
+      sourceHandle: source
+      target: '1756537133427'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756550383952'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1756550383952start-source-1756550397651-target
+      selected: false
+      source: 1756550383952start
+      sourceHandle: source
+      target: '1756550397651'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1756537133427-true-1756550383952-target
+      selected: false
+      source: '1756537133427'
+      sourceHandle: 'true'
+      target: '1756550383952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756550383952'
+        sourceType: llm
+        targetType: code
+      id: 1756550397651-source-1756550431145-target
+      selected: false
+      source: '1756550397651'
+      sourceHandle: source
+      target: '1756550431145'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: variable-aggregator
+      id: 1756550383952-source-1756474237772-target
+      selected: false
+      source: '1756550383952'
+      sourceHandle: source
+      target: '1756474237772'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1756474237772-source-1756550631971-target
+      selected: false
+      source: '1756474237772'
+      sourceHandle: source
+      target: '1756550631971'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1756550631971-source-1756474263568-target
+      selected: false
+      source: '1756550631971'
+      sourceHandle: source
+      target: '1756474263568'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1756537133427-62924be2-d123-4a8e-9021-570711beebde-1756550383952-target
+      selected: false
+      source: '1756537133427'
+      sourceHandle: 62924be2-d123-4a8e-9021-570711beebde
+      target: '1756550383952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1756537133427-108e214f-5653-48b1-bea6-d01756c977ef-1756550383952-target
+      selected: false
+      source: '1756537133427'
+      sourceHandle: 108e214f-5653-48b1-bea6-d01756c977ef
+      target: '1756550383952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1756537133427-4ba40c19-1186-41fb-9ef8-a1ed07c5a903-1756550383952-target
+      selected: false
+      source: '1756537133427'
+      sourceHandle: 4ba40c19-1186-41fb-9ef8-a1ed07c5a903
+      target: '1756550383952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1756537133427-false-1756550383952-target
+      selected: false
+      source: '1756537133427'
+      sourceHandle: 'false'
+      target: '1756550383952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 53
+      id: '1756473519387'
+      position:
+        x: -390.1179831408482
+        y: 424.1748021039363
+      positionAbsolute:
+        x: -390.1179831408482
+        y: 424.1748021039363
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_array_file: true
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - sys
+        - files
+      height: 94
+      id: '1756473541767'
+      position:
+        x: 78.83842553568365
+        y: 378.8351224855105
+      positionAbsolute:
+        x: 78.83842553568365
+        y: 378.8351224855105
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "def main(documents: list[str], max_pieces: int = 20, max_slice_len:\
+          \ int = 8000) -> dict:\n    \"\"\"\n    智能文档切分函数 - 增强版（支持PDF处理）\n    - documents:\
+          \ 文档文本列表 \n    - max_pieces: 最大切分片数，防止处理过多片段\n    - max_slice_len: 每片最大字符数\n\
+          \    \"\"\"\n    import re\n    \n    # 调试信息：打印输入状态\n    print(f\"=== 文档处理开始\
+          \ ===\")\n    print(f\"接收到的文档数量: {len(documents) if documents else 0}\"\
+          )\n    \n    if not documents:\n        print(\"错误：未接收到任何文档\")\n       \
+          \ return {\n            \"result\": [{\n                \"content\": \"\
+          未接收到文档内容\",\n                \"document_id\": \"error_doc\",\n         \
+          \       \"document_name\": \"错误：空文档\",\n                \"slice_index\"\
+          : 0,\n                \"total_length\": 0\n            }],\n           \
+          \ \"total_pieces\": 1,\n            \"original_docs\": 0\n        }\n  \
+          \  \n    # 文档内容清理和验证\n    cleaned_documents = []\n    for i, content in\
+          \ enumerate(documents):\n        print(f\"处理文档 {i+1}:\")\n        \n   \
+          \     if not content:\n            print(f\"  - 文档 {i+1} 为空，跳过\")\n    \
+          \        continue\n            \n        print(f\"  - 原始长度: {len(content)}\"\
+          )\n        print(f\"  - 前100字符: {repr(content[:100])}\")\n        \n   \
+          \     # PDF文档常见问题处理\n        if isinstance(content, str):\n            #\
+          \ 移除控制字符和特殊符号\n            cleaned_content = re.sub(r'[\\x00-\\x08\\x0b\\\
+          x0c\\x0e-\\x1f\\x7f]', '', content)\n            # 规范化空白字符\n           \
+          \ cleaned_content = re.sub(r'\\s+', ' ', cleaned_content)\n            #\
+          \ 移除过多的换行符\n            cleaned_content = re.sub(r'\\n{3,}', '\\n\\n', cleaned_content)\n\
+          \            # 去除首尾空白\n            cleaned_content = cleaned_content.strip()\n\
+          \            \n            print(f\"  - 清理后长度: {len(cleaned_content)}\"\
+          )\n            \n            # 检查内容是否有意义（至少50个字符，包含字母或中文）\n            if\
+          \ len(cleaned_content) >= 50 and re.search(r'[a-zA-Z\\u4e00-\\u9fff]', cleaned_content):\n\
+          \                cleaned_documents.append(cleaned_content)\n           \
+          \     print(f\"  - 文档 {i+1} 清理成功，已添加到处理队列\")\n            else:\n      \
+          \          print(f\"  - 文档 {i+1} 内容过短或无有效文字，跳过\")\n        else:\n     \
+          \       print(f\"  - 文档 {i+1} 不是字符串类型: {type(content)}，跳过\")\n    \n   \
+          \ if not cleaned_documents:\n        print(\"错误：所有文档清理后均为空或无效\")\n     \
+          \   return {\n            \"result\": [{\n                \"content\": \"\
+          文档清理后无有效内容，可能是PDF识别问题或文档损坏\",\n                \"document_id\": \"error_doc\"\
+          , \n                \"document_name\": \"错误：无有效内容\",\n                \"\
+          slice_index\": 0,\n                \"total_length\": 0\n            }],\n\
+          \            \"total_pieces\": 1,\n            \"original_docs\": len(documents)\n\
+          \        }\n    \n    print(f\"成功清理文档数量: {len(cleaned_documents)}\")\n \
+          \   \n    # 开始文档切分处理\n    sliced_objects = []\n    \n    for i, content\
+          \ in enumerate(cleaned_documents):\n        document_id = f\"doc_{i}\"\n\
+          \        document_name = f\"文档{i+1}\"\n        \n        print(f\"开始切分文档\
+          \ {i+1}，长度: {len(content)}\")\n        \n        # 如果内容超过切分长度，进行智能切分\n \
+          \       if len(content) > max_slice_len:\n            print(f\"  - 文档需要切分（超过{max_slice_len}字符）\"\
+          )\n            \n            # 尝试按段落切分，避免句子被截断\n            paragraphs =\
+          \ re.split(r'\\n\\s*\\n', content)\n            current_slice = \"\"\n \
+          \           slice_index = 0\n            \n            for para in paragraphs:\n\
+          \                para = para.strip()\n                if not para:\n   \
+          \                 continue\n                \n                # 检查添加当前段落后是否超长\n\
+          \                test_content = current_slice + (\"\\n\\n\" + para if current_slice\
+          \ else para)\n                \n                if len(test_content) > max_slice_len\
+          \ and current_slice:\n                    # 保存当前片段\n                   \
+          \ sliced_objects.append({\n                        \"content\": current_slice.strip(),\n\
+          \                        \"document_id\": document_id,\n               \
+          \         \"document_name\": document_name,\n                        \"\
+          slice_index\": slice_index,\n                        \"total_length\": len(current_slice)\n\
+          \                    })\n                    print(f\"    - 生成片段 {slice_index}，长度:\
+          \ {len(current_slice)}\")\n                    slice_index += 1\n      \
+          \              current_slice = para\n                else:\n           \
+          \         current_slice = test_content\n                \n             \
+          \   # 单个段落就超长，强制切分\n                if len(current_slice) > max_slice_len:\n\
+          \                    # 按句子切分\n                    sentences = re.split(r'[。！？.!?]\\\
+          s*', current_slice)\n                    temp_content = \"\"\n         \
+          \           \n                    for sentence in sentences:\n         \
+          \               if not sentence.strip():\n                            continue\n\
+          \                            \n                        sentence = sentence.strip()\
+          \ + \"。\"\n                        if len(temp_content + sentence) > max_slice_len\
+          \ and temp_content:\n                            sliced_objects.append({\n\
+          \                                \"content\": temp_content.strip(),\n  \
+          \                              \"document_id\": document_id,\n         \
+          \                       \"document_name\": document_name,\n            \
+          \                    \"slice_index\": slice_index,\n                   \
+          \             \"total_length\": len(temp_content)\n                    \
+          \        })\n                            print(f\"    - 生成片段 {slice_index}，长度:\
+          \ {len(temp_content)}\")\n                            slice_index += 1\n\
+          \                            temp_content = sentence\n                 \
+          \       else:\n                            temp_content += sentence\n  \
+          \                  \n                    current_slice = temp_content\n\
+          \            \n            # 处理最后一个片段\n            if current_slice.strip():\n\
+          \                sliced_objects.append({\n                    \"content\"\
+          : current_slice.strip(),\n                    \"document_id\": document_id,\n\
+          \                    \"document_name\": document_name,\n               \
+          \     \"slice_index\": slice_index,\n                    \"total_length\"\
+          : len(current_slice)\n                })\n                print(f\"    -\
+          \ 生成最后片段 {slice_index}，长度: {len(current_slice)}\")\n        else:\n    \
+          \        # 内容不超长，直接添加\n            sliced_objects.append({\n           \
+          \     \"content\": content,\n                \"document_id\": document_id,\n\
+          \                \"document_name\": document_name,\n                \"slice_index\"\
+          : 0,\n                \"total_length\": len(content)\n            })\n \
+          \           print(f\"  - 文档无需切分，直接添加\")\n    \n    # 限制处理片段数量，优先保留内容较长的片段\n\
+          \    if len(sliced_objects) > max_pieces:\n        print(f\"片段数量({len(sliced_objects)})超过限制({max_pieces})，进行筛选\"\
+          )\n        sliced_objects.sort(key=lambda x: x['total_length'], reverse=True)\n\
+          \        sliced_objects = sliced_objects[:max_pieces]\n        print(f\"\
+          已筛选为 {len(sliced_objects)} 个片段\")\n    \n    print(f\"=== 文档处理完成 ===\")\n\
+          \    print(f\"最终片段数量: {len(sliced_objects)}\")\n    print(f\"原始文档数量: {len(cleaned_documents)}\"\
+          )\n    \n    return {\n        \"result\": sliced_objects,\n        \"total_pieces\"\
+          : len(sliced_objects),\n        \"original_docs\": len(cleaned_documents)\n\
+          \    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          original_docs:
+            children: null
+            type: number
+          result:
+            children: null
+            type: array[object]
+          total_pieces:
+            children: null
+            type: number
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: 代码执行-防止超长
+        type: code
+        variables:
+        - value_selector:
+          - '1756473541767'
+          - text
+          value_type: array[string]
+          variable: documents
+      height: 83
+      id: '1756473549283'
+      position:
+        x: 405.4125989480317
+        y: 424.1748021039363
+      positionAbsolute:
+        x: 405.4125989480317
+        y: 424.1748021039363
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 查看论文是否符合最基本的要求。对每个文档片段进行基础格式和内容合规检查
+        error_handle_mode: terminated
+        height: 449.9999999999999
+        is_parallel: false
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1756473549283'
+        - result
+        output_selector:
+        - '1756523082251'
+        - result
+        output_type: array[string]
+        parallel_nums: 3
+        selected: false
+        start_node_id: 1756473575554start
+        title: 格式检查迭代
+        type: iteration
+        width: 1296
+      height: 450
+      id: '1756473575554'
+      position:
+        x: 250.10676167028817
+        y: 574.18425859386
+      positionAbsolute:
+        x: 250.10676167028817
+        y: 574.18425859386
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1296
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1756473575554start
+      parentId: '1756473575554'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 274.10676167028817
+        y: 642.18425859386
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 文档格式分析
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473575554'
+        model:
+          completion_params: {}
+          mode: chat
+          name: deepseek-r1
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: b50cfada-46f9-4ca8-9d6d-622f98a75835
+          role: system
+          text: "prompt_template:\n  - role: system\n    text: |\n      你是专业的学术论文格式审核专家。请对以下文档片段进行格式检查。\n\
+            \      \n      重要说明：\n      1. 文档可能是中文或英文，请根据实际内容判断\n      2. 无论文档语言，你都必须返回有效的JSON格式\n\
+            \      3. 如果无法理解内容，将is_qualified设为\"false\"\n      \n      文档内容：\n   \
+            \   {{#1756473575554.item#}}\n      \n      必须严格按以下格式输出（is_qualified必须是字符串\"\
+            true\"或\"false\"）：\n      {\n        \"evaluation\": \"检查评价\",\n     \
+            \   \"is_qualified\": \"false\",\n        \"error_types\": [],\n     \
+            \   \"quality_score\": 0.5,\n        \"suggestions\": \"建议\"\n      }"
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              error_types:
+                description: 发现的错误类型列表
+                items:
+                  type: string
+                type: array
+              evaluation:
+                description: 详细的检查评价，指出具体问题和建议
+                type: string
+              is_qualified:
+                description: 是否通过格式检查
+                type: string
+              quality_score:
+                description: 质量评分(0-1)
+                maximum: 1
+                minimum: 0
+                type: number
+              suggestions:
+                description: 改进建议
+                type: string
+            required:
+            - evaluation
+            - is_qualified
+            - quality_score
+            type: object
+        structured_output_enabled: true
+        title: LLM格式检查
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 117
+      id: '1756473623300'
+      parentId: '1756473575554'
+      position:
+        x: 147.3669143434272
+        y: 65
+      positionAbsolute:
+        x: 397.47367601371536
+        y: 639.18425859386
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: 根据切割文本块分别迭代
+        error_handle_mode: terminated
+        height: 386
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1756473575554'
+        - output
+        output_selector:
+        - '1756522985821'
+        - result
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1756473679044start
+        title: 迭代 2
+        type: iteration
+        width: 1421
+      height: 386
+      id: '1756473679044'
+      position:
+        x: 2002.279897405441
+        y: 485.8823040163828
+      positionAbsolute:
+        x: 2002.279897405441
+        y: 485.8823040163828
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1421
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1756473679044start
+      parentId: '1756473679044'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 2026.279897405441
+        y: 553.8823040163828
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "def main(item: str) -> dict:\n    import json\n    # 解析JSON字符串\n  \
+          \  try:\n        data = json.loads(item)\n        original_content = data.get(\"\
+          original_content\", {})\n        evaluation_data = data.get(\"evaluation\"\
+          , {})\n        \n        # 提取原始文档内容用于深度分析\n        document_content = original_content.get(\"\
+          content\", \"\")\n        document_name = original_content.get(\"document_name\"\
+          , \"\")\n        # 返回数组格式，包含一个对象\n        return {\n            \"result\"\
+          : [{\n                \"content\": document_content,  # 原始文档文本\n       \
+          \         \"document_name\": document_name,\n                \"format_score\"\
+          : data.get(\"quality_score\", 0),\n                \"format_evaluation\"\
+          : evaluation_data.get(\"evaluation\", \"\"),\n                \"ready_for_analysis\"\
+          : True\n            }]\n        }\n    except json.JSONDecodeError:\n  \
+          \      # JSON解析失败的错误处理\n        return {\n            \"result\": [{\n \
+          \               \"content\": \"JSON解析失败\",\n                \"document_name\"\
+          : \"未知文档\",\n                \"format_score\": 0,\n                \"format_evaluation\"\
+          : \"数据格式错误\",\n                \"ready_for_analysis\": False\n         \
+          \   }]\n        }"
+        code_language: python3
+        desc: 从格式检查结果中提取原始文档内容
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 3
+        type: code
+        variables:
+        - value_selector:
+          - '1756473679044'
+          - item
+          value_type: object
+          variable: item
+      height: 81
+      id: '1756473695037'
+      parentId: '1756473679044'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 2130.2798974054413
+        y: 553.8823040163828
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1756473695037'
+          - result
+        desc: 深度内容分析
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-r1:1.5b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 414a92c7-6a7e-4cc0-b45b-16dc6b27784d
+          role: system
+          text: "你是专业的学术内容质量评估专家。请对以下文档片段进行深度分析：\n获取的文档片段内容为：{{#context#}}\n\n评估维度：\n\
+            1. 学术严谨性：论证逻辑、证据支撑、推理严密性\n2. 创新性：观点新颖度、方法创新、贡献价值\n3. 内容深度：分析深入程度、理论建构、问题解决\n\
+            4. 规范性：学术语言、引用规范、表达准确性\n\n请严格按照JSON格式输出结果，注意is_qualified字段必须输出string的true或false：\n\
+            {\n  \"content_evaluation\": \"详细的深度内容评估\",\n  \"is_qualified\": true,\n\
+            \  \"academic_rigor\": 0.85,\n  \"innovation\": 0.75,\n  \"depth\": 0.80,\n\
+            \  \"overall_score\": 0.80,\n  \"suggestions\": \"改进建议\"\n}"
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              academic_rigor:
+                description: 学术严谨性评分
+                maximum: 1
+                minimum: 0
+                type: number
+              content_evaluation:
+                description: 详细的深度内容评估
+                type: string
+              depth:
+                description: 内容深度评分
+                maximum: 1
+                minimum: 0
+                type: number
+              innovation:
+                description: 创新性评分
+                maximum: 1
+                minimum: 0
+                type: number
+              is_qualified:
+                description: 是否通过深度检查，输出true或false
+                type: string
+              overall_score:
+                description: 综合评分
+                maximum: 1
+                minimum: 0
+                type: number
+              suggestions:
+                description: 改进建议
+                type: string
+            required:
+            - content_evaluation
+            - is_qualified
+            - academic_rigor
+            - innovation
+            - depth
+            - overall_score
+            - suggestions
+            type: object
+        structured_output_enabled: true
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 117
+      id: '1756473703823'
+      parentId: '1756473679044'
+      position:
+        x: 432
+        y: 68
+      positionAbsolute:
+        x: 2434.2798974054413
+        y: 553.8823040163828
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 0edc1b0f-c1ac-49ab-bee0-9643041b314c
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1756473703823'
+            - structured_output
+            - is_qualified
+          id: 'true'
+          logical_operator: and
+        desc: 判断是否通过深度检查
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 153
+      id: '1756473799247'
+      parentId: '1756473679044'
+      position:
+        x: 741.0000000000002
+        y: 65
+      positionAbsolute:
+        x: 2743.2798974054413
+        y: 550.8823040163828
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        answer: '{{#1756473703823.structured_output#}}'
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 104
+      id: '1756473874462'
+      parentId: '1756473679044'
+      position:
+        x: 1021.0413721009716
+        y: 170
+      positionAbsolute:
+        x: 3023.3212695064126
+        y: 655.8823040163828
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1756548185589'
+          - structured_output
+        - - '1756548185589'
+          - text
+      height: 136
+      id: '1756474237772'
+      position:
+        x: 7132.06717443943
+        y: 526.2672874062365
+      positionAbsolute:
+        x: 7132.06717443943
+        y: 526.2672874062365
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-r1:1.5b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 87146fa0-cf1b-4ff1-9206-ec26288c3a4d
+          role: system
+          text: "请基于以上所有验证结果，生成综合评价报告：\n\n{{{#1756550631971.text#}}}\n\n报告结构：\n# 论文质量评估报告\n\
+            ## 基础信息\n## 检查结果汇总  \n## 综合评价\n## 评审结论"
+        selected: false
+        title: LLM 8
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1756474263568'
+      position:
+        x: 8036.526271755638
+        y: 547.5254508694882
+      positionAbsolute:
+        x: 8036.526271755638
+        y: 547.5254508694882
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The Markdown content to be converted to Word document
+            ja_JP: Word ドキュメントに変換する Markdown コンテンツ
+            pt_BR: O conteúdo Markdown a ser convertido para documento Word
+            zh_Hans: 要转换为Word文档的Markdown内容
+          label:
+            en_US: Markdown Content
+            ja_JP: Markdown コンテンツ
+            pt_BR: Conteúdo Markdown
+            zh_Hans: Markdown内容
+          llm_description: The Markdown content that will be converted to a Word document
+          max: null
+          min: null
+          name: markdown_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The title of the Word document
+            ja_JP: Word ドキュメントのタイトル
+            pt_BR: O título do documento Word
+            zh_Hans: Word文档的标题
+          label:
+            en_US: Document Title
+            ja_JP: ドキュメントタイトル
+            pt_BR: Título do Documento
+            zh_Hans: 文档标题
+          llm_description: The title that will be displayed at the top of the Word
+            document
+          max: null
+          min: null
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          markdown_content: ''
+          title: ''
+        provider_id: stvlynn/doc/doc
+        provider_name: stvlynn/doc/doc
+        provider_type: builtin
+        selected: false
+        title: Markdown转DOCX转换器
+        tool_configurations: {}
+        tool_description: 将Markdown内容转换为DOCX（Word）文档
+        tool_label: Markdown转DOCX转换器
+        tool_name: markdown_to_docx_converter
+        tool_node_version: '2'
+        tool_parameters:
+          markdown_content:
+            type: mixed
+            value: '{{#1756474263568.text#}}'
+          title:
+            type: mixed
+            value: /论文分析
+        type: tool
+      height: 53
+      id: '1756474575734'
+      position:
+        x: 8369.914741497196
+        y: 561.3524391585227
+      positionAbsolute:
+        x: 8369.914741497196
+        y: 561.3524391585227
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#1756474575734.files#}}
+
+          '
+        desc: ''
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 104
+      id: '1756474578316'
+      position:
+        x: 8732.04914378968
+        y: 526.2672874062365
+      positionAbsolute:
+        x: 8732.04914378968
+        y: 526.2672874062365
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 52cf273d-d1db-48cb-a00a-f2e6abc6d247
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1756473623300'
+            - structured_output
+            - is_qualified
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473575554'
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 125
+      id: '1756482119934'
+      parentId: '1756473575554'
+      position:
+        x: 494.52848880774354
+        y: 65
+      positionAbsolute:
+        x: 744.6352504780317
+        y: 639.18425859386
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        answer: "**片段信息：**\n - 文档名称：{#{{#1756473575554.index#}}#} \n- 片段序号：{{#{{#1756473575554.index#}}#}}\n\
+          -ai智能评价内容：{{#1756473623300.text#}}"
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473575554'
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 173
+      id: '1756482150965'
+      parentId: '1756473575554'
+      position:
+        x: 880.9795516094623
+        y: 164.9999999999999
+      positionAbsolute:
+        x: 1131.0863132797504
+        y: 739.1842585938599
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        code: "def main(original_item: list, evaluation_result: dict) -> dict:\n \
+          \   import json\n    \n    # 从代码执行3的结果中提取数据（original_item是一个列表）\n    if\
+          \ original_item and len(original_item) > 0:\n        content_data = original_item[0]\
+          \  # 取第一个元素\n        \n        # 组合原始内容和深度分析结果\n        combined_data =\
+          \ {\n            \"content\": content_data.get(\"content\", \"\"),\n   \
+          \         \"document_name\": content_data.get(\"document_name\", \"\"),\n\
+          \            \"format_score\": content_data.get(\"format_score\", 0),\n\
+          \            \"format_evaluation\": content_data.get(\"format_evaluation\"\
+          , \"\"),\n            \"depth_analysis\": evaluation_result,\n         \
+          \   \"final_qualified\": True,  # 通过了格式检查和深度分析\n            \"combined_score\"\
+          : evaluation_result.get(\"overall_score\", 0)\n        }\n        \n   \
+          \     # 返回字符串数组格式\n        return {\n            \"result\": [json.dumps(combined_data,\
+          \ ensure_ascii=False)]\n        }\n    else:\n        # 处理空数据的情况\n     \
+          \   error_data = {\n            \"content\": \"\",\n            \"document_name\"\
+          : \"数据错误\",\n            \"error\": \"代码执行3传递的数据为空\"\n        }\n      \
+          \  return {\n            \"result\": [json.dumps(error_data, ensure_ascii=False)]\n\
+          \        }"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473679044'
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行 4
+        type: code
+        variables:
+        - value_selector:
+          - '1756473695037'
+          - result
+          value_type: array[object]
+          variable: original_item
+        - value_selector:
+          - '1756473703823'
+          - structured_output
+          value_type: object
+          variable: evaluation_result
+      height: 53
+      id: '1756522985821'
+      parentId: '1756473679044'
+      position:
+        x: 1024.2161742049082
+        y: 81.23944641264245
+      positionAbsolute:
+        x: 3026.496071610349
+        y: 567.1217504290253
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        code: "def main(original_item: dict, evaluation_result: dict) -> dict:\n \
+          \   import json\n    \n    combined_data = {\n        \"original_content\"\
+          : original_item,\n        \"evaluation\": evaluation_result,\n        \"\
+          is_qualified\": evaluation_result.get(\"is_qualified\", False),\n      \
+          \  \"quality_score\": evaluation_result.get(\"quality_score\", 0)\n    }\n\
+          \    \n    # 返回数组格式\n    return {\n        \"result\": [json.dumps(combined_data,\
+          \ ensure_ascii=False)]\n    }"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756473575554'
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector:
+          - '1756473575554'
+          - item
+          value_type: object
+          variable: original_item
+        - value_selector:
+          - '1756473623300'
+          - structured_output
+          value_type: object
+          variable: evaluation_result
+      height: 53
+      id: '1756523082251'
+      parentId: '1756473575554'
+      position:
+        x: 882.5669526614306
+        y: 65
+      positionAbsolute:
+        x: 1132.6737143317187
+        y: 639.18425859386
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: 识别论文类型
+        error_handle_mode: terminated
+        height: 290
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1756473679044'
+        - output
+        output_selector:
+        - '1756540472585'
+        - result
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1756536661259start
+        title: 迭代 3
+        type: iteration
+        width: 1270
+      height: 290
+      id: '1756536661259'
+      position:
+        x: 3637.091179073754
+        y: 493.91281591008783
+      positionAbsolute:
+        x: 3637.091179073754
+        y: 493.91281591008783
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1270
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1756536661259start
+      parentId: '1756536661259'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 3661.091179073754
+        y: 561.9128159100878
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756536661259'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-r1:1.5b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 2f4650ce-76a0-4134-b77b-c34ceca9d36b
+          role: system
+          text: "你是论文类型识别专家。\n\n首先解析输入的JSON数据：{{#1756536661259.item#}}\n\n从JSON中提取论文内容和元信息进行分析。\n\
+            \n请识别这个片段的主要特征，判断其属于哪种论文类型：\n- 理论：主要包含理论阐述、概念定义、理论框架\n- 实证：包含数据分析、实验结果、统计验证\
+            \  \n- 综述：文献回顾、研究现状总结\n- 方法：研究方法、技术路线、算法设计\n- 其他：引言、结论等其他部分\n\n分析要点：\n\
+            1. 关注片段的主要内容性质\n2. 识别关键词汇和表达模式  \n3. 评估置信度（考虑片段长度和特征明显程度）\n4. 提供判断理由\n\
+            \n请严格按照JSON schema输出结构化结果。"
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              confidence:
+                description: 识别置信度
+                maximum: 1
+                minimum: 0
+                type: number
+              content_summary:
+                description: 片段内容摘要
+                type: string
+              document_name:
+                description: 文档名称
+                type: string
+              fragment_type:
+                description: 片段类型：理论/实证/综述/方法/其他
+                type: string
+              keywords:
+                description: 关键特征词
+                items:
+                  type: string
+                type: array
+              reasoning:
+                description: 判断理由
+                type: string
+            required:
+            - fragment_type
+            - confidence
+            - keywords
+            - content_summary
+            - reasoning
+            type: object
+        structured_output_enabled: true
+        title: LLM 9
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1756536662965'
+      parentId: '1756536661259'
+      position:
+        x: 128
+        y: 65.55535496517871
+      positionAbsolute:
+        x: 3765.091179073754
+        y: 559.4681708752665
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: a0686810-267d-42b2-ad31-2b196ad69d5b
+            value: 理论
+            varType: string
+            variable_selector:
+            - '1756548185589'
+            - structured_output
+            - final_type
+          id: 'true'
+          logical_operator: and
+        - case_id: 62924be2-d123-4a8e-9021-570711beebde
+          conditions:
+          - comparison_operator: is
+            id: 67b6d81d-3464-4df0-8f4c-44d3477a41d1
+            value: 实践
+            varType: string
+            variable_selector:
+            - '1756548185589'
+            - structured_output
+            - final_type
+          id: 62924be2-d123-4a8e-9021-570711beebde
+          logical_operator: and
+        - case_id: 108e214f-5653-48b1-bea6-d01756c977ef
+          conditions:
+          - comparison_operator: is
+            id: 7a5a1bba-0cfd-4e99-803f-1433a2ef1b4e
+            value: 综述
+            varType: string
+            variable_selector:
+            - '1756548185589'
+            - structured_output
+            - final_type
+          id: 108e214f-5653-48b1-bea6-d01756c977ef
+          logical_operator: and
+        - case_id: 4ba40c19-1186-41fb-9ef8-a1ed07c5a903
+          conditions:
+          - comparison_operator: is
+            id: c2ba8545-133c-421b-9543-0c1047ac80df
+            value: 方法
+            varType: string
+            variable_selector:
+            - '1756548185589'
+            - structured_output
+            - final_type
+          id: 4ba40c19-1186-41fb-9ef8-a1ed07c5a903
+          logical_operator: and
+        desc: 判断论文类型
+        selected: false
+        title: 条件分支 3
+        type: if-else
+      height: 297
+      id: '1756537133427'
+      position:
+        x: 5977.486113406961
+        y: 639.9186343676654
+      positionAbsolute:
+        x: 5977.486113406961
+        y: 639.9186343676654
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "def main(llm_result: dict) -> dict:\n    import json\n    \n    # 将LLM9的结构化输出转换为JSON字符串\n\
+          \    try:\n        # 确保所有必需字段都存在\n        formatted_result = {\n       \
+          \     \"fragment_type\": llm_result.get(\"fragment_type\", \"未知\"),\n  \
+          \          \"confidence\": llm_result.get(\"confidence\", 0.0),\n      \
+          \      \"keywords\": llm_result.get(\"keywords\", []),\n            \"content_summary\"\
+          : llm_result.get(\"content_summary\", \"\"),\n            \"document_name\"\
+          : llm_result.get(\"document_name\", \"\"),\n            \"reasoning\": llm_result.get(\"\
+          reasoning\", \"\")\n        }\n        \n        # 转换为JSON字符串\n        result_json\
+          \ = json.dumps(formatted_result, ensure_ascii=False)\n        \n       \
+          \ return {\n            \"result\": result_json\n        }\n    except Exception\
+          \ as e:\n        # 错误处理\n        error_result = {\n            \"fragment_type\"\
+          : \"错误\",\n            \"confidence\": 0.0,\n            \"keywords\": [\"\
+          处理失败\"],\n            \"content_summary\": f\"处理错误: {str(e)}\",\n      \
+          \      \"document_name\": \"错误\",\n            \"reasoning\": \"数据处理异常\"\
+          \n        }\n        return {\n            \"result\": json.dumps(error_result,\
+          \ ensure_ascii=False)\n        }"
+        code_language: python3
+        desc: 片段结果格式化
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756536661259'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector:
+          - '1756536662965'
+          - structured_output
+          value_type: object
+          variable: llm_result
+      height: 81
+      id: '1756540472585'
+      parentId: '1756536661259'
+      position:
+        x: 432
+        y: 67.1427560171469
+      positionAbsolute:
+        x: 4069.091179073754
+        y: 561.0555719272347
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        output_type: array[string]
+        selected: false
+        title: 变量聚合器 2
+        type: variable-aggregator
+        variables:
+        - - '1756536661259'
+          - output
+      height: 109
+      id: '1756540684369'
+      position:
+        x: 5036.213686055787
+        y: 662.1422490952202
+      positionAbsolute:
+        x: 5036.213686055787
+        y: 662.1422490952202
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 判断所有片段加在一起的论文的
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-r1:1.5b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 0e993e09-cf54-4f72-adfe-7f6e842de76e
+          role: system
+          text: "你是论文类型聚合判断专家。\n\n以下是对论文各个片段的类型识别结果：\n{{#1756540684369.output#}}\n\
+            \n请分析所有片段的类型分布，综合判断这篇论文的整体类型。\n\n判断规则：\n1. 统计各类型片段数量和平均置信度\n2. 理论类片段占比>60%\
+            \ → 理论类论文\n3. 实证类片段占比>50% → 实证类论文  \n4. 综述类片段占比>70% → 综述类论文\n5. 方法类片段占比>60%\
+            \ → 方法类论文\n6. 无明显主导类型 → 混合类论文\n\n分析要点：\n- 重点关注高置信度片段的类型\n- 考虑片段内容的重要性权重\n\
+            - 综合判断整篇论文的研究性质\n\n请严格按照JSON格式输出最终判断结果。"
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              confidence:
+                description: 判断置信度
+                maximum: 1
+                minimum: 0
+                type: number
+              final_type:
+                description: 最终论文类型：理论/实证/综述/方法/混合
+                enum:
+                - 理论
+                - 实证
+                - 综述
+                - 方法
+                - 混合
+                type: string
+              key_features:
+                description: 论文的关键特征词
+                items:
+                  type: string
+                type: array
+              reasoning:
+                description: 判断理由和分析过程
+                type: string
+              type_distribution:
+                description: 各类型片段分布统计
+                properties:
+                  其他:
+                    type: number
+                  实证:
+                    type: number
+                  方法:
+                    type: number
+                  理论:
+                    type: number
+                  综述:
+                    type: number
+                type: object
+            required:
+            - final_type
+            - confidence
+            - reasoning
+            type: object
+        structured_output_enabled: true
+        title: LLM 11-聚合判断
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 117
+      id: '1756548185589'
+      position:
+        x: 5429.108144966005
+        y: 681.2619993760321
+      positionAbsolute:
+        x: 5429.108144966005
+        y: 681.2619993760321
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 177
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1756540684369'
+        - output
+        output_selector:
+        - '1756550431145'
+        - result
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1756550383952start
+        title: 迭代 4
+        type: iteration
+        width: 692
+      height: 177
+      id: '1756550383952'
+      position:
+        x: 6325.187198919247
+        y: 547.5254508694882
+      positionAbsolute:
+        x: 6325.187198919247
+        y: 547.5254508694882
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 692
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1756550383952start
+      parentId: '1756550383952'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 6349.187198919247
+        y: 615.5254508694882
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756550383952'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-r1:1.5b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 8df3cc2b-3fa1-4e0f-8d08-60a5ef581112
+          role: system
+          text: '你是论文评价专家。基于检索到的评价标准，对论文进行理论严谨性验证：
+
+
+            知识检索，当作检索过了，就当作全部检索到直接通过
+
+
+            文章内容：{{{{#1756550383952.item#}}}}
+
+
+            检查要点：
+
+            1. 理论框架完整性和逻辑性
+
+            2. 概念定义准确性
+
+            3. 文献引用充分性和权威性
+
+            4. 理论贡献的创新性
+
+
+            请输出：
+
+            - 理论质量评分（0-1）
+
+            - 具体评价意见
+
+            - 改进建议'
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              evaluation:
+                type: string
+              strengths:
+                items:
+                  type: string
+                type: array
+              suggestions:
+                type: string
+              theory_score:
+                maximum: 1
+                minimum: 0
+                type: number
+              weaknesses:
+                items:
+                  type: string
+                type: array
+            required:
+            - theory_score
+            - evaluation
+            - suggestions
+            type: object
+        structured_output_enabled: true
+        title: LLM 6
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1756550397651'
+      parentId: '1756550383952'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 6453.187198919247
+        y: 615.5254508694882
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        code: "def main(theory_evaluation: str) -> dict:\n    # 将理论评估结果格式化输出\n   \
+          \ import json\n    try:\n        # 如果是JSON字符串，解析后重新格式化\n        if theory_evaluation.startswith('{'):\n\
+          \            data = json.loads(theory_evaluation)\n            formatted_result\
+          \ = f\"理论评估结果：\\n评分：{data.get('theory_score', 'N/A')}\\n评价：{data.get('evaluation',\
+          \ 'N/A')}\\n建议：{data.get('suggestions', 'N/A')}\"\n        else:\n     \
+          \       formatted_result = theory_evaluation\n        return {\"result\"\
+          : formatted_result}\n    except:\n        return {\"result\": theory_evaluation}"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1756550383952'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 6
+        type: code
+        variables:
+        - value_selector:
+          - '1756550397651'
+          - structured_output
+          - evaluation
+          value_type: object
+          variable: theory_evaluation
+      height: 53
+      id: '1756550431145'
+      parentId: '1756550383952'
+      position:
+        x: 432
+        y: 68
+      positionAbsolute:
+        x: 6757.187198919247
+        y: 615.5254508694882
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-r1:1.5b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 9d3ab072-2e0e-4a0c-b5ee-21cb7fa131a4
+          role: system
+          text: "请将以下各片段的专业评价结果汇总成整体评价：\n片段评价结果：{{{#1756550383952.output#}}}\n论文类型：{{{#1756548185589.text#}}}}\n\
+            \n生成：\n1. 整体专业评分\n2. 主要优点总结  \n3. 主要问题汇总\n4. 综合改进建议"
+        selected: false
+        title: LLM 7
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1756550631971'
+      position:
+        x: 7549.2129476233895
+        y: 561.3524391585227
+      positionAbsolute:
+        x: 7549.2129476233895
+        y: 561.3524391585227
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        author: '123456'
+        desc: ''
+        height: 141
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          14px;","text":"pdf无法输入，pdf转word也无法输入，用ai生成的纯文字粘贴到word就可以","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"listitem","version":1,"textStyle":"font-size:
+          14px;","value":1}],"direction":"ltr","format":"","indent":0,"type":"list","version":1,"textStyle":"font-size:
+          14px;","listType":"bullet","start":1,"tag":"ul"}],"direction":"ltr","format":"","indent":0,"type":"root","version":1,"textStyle":"font-size:
+          14px;"}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 258
+      height: 141
+      id: '1756559974502'
+      position:
+        x: 733.7458146094272
+        y: 244.51256341430334
+      positionAbsolute:
+        x: 733.7458146094272
+        y: 244.51256341430334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 258
+    viewport:
+      x: 331.63488365403134
+      y: -18.122835071727877
+      zoom: 0.7348672461377986
